@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Module.Telemetry/Module.Telemetry.csproj" />
+  <Project Path="tests/Module.Telemetry.Tests/Module.Telemetry.Tests.csproj" />
+</Solution>

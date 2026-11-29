@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <RootNamespace>Cdax.Telemetry</RootNamespace>
+    <AssemblyName>Cdax.Telemetry</AssemblyName>
+    <PackageId>Module.Telemetry</PackageId>
+    <Description>Crash and telemetry capture, consent, fingerprinting, grouping and redaction. Pure logic with no third-party dependencies.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Cdax.Telemetry.Tests" />
+  </ItemGroup>
+</Project>
