@@ -27,7 +27,7 @@ public class ConsentDecisionTests
     [Fact]
     public void Off_sends_nothing_even_with_auto_style_settings_elsewhere()
     {
-        var settings = new ConsentSettings { Mode = ConsentMode.Off, Screenshot = ScreenshotMode.Allowed, NpuDiagnosis = true };
+        var settings = new ConsentSettings { Mode = ConsentMode.Off, Screenshot = ScreenshotMode.Allowed };
 
         Assert.Equal(ConsentAction.SendNothing, ConsentDecision.Decide(settings, crashReportExists: true));
     }

@@ -29,16 +29,6 @@ public enum ScreenshotMode
     Allowed,
 }
 
-/// <summary>Whether a diagnosis is posted to the GitHub issue (doc 43 section 7.3, <c>telemetry.crash.issue_diagnosis_post</c>).</summary>
-public enum DiagnosisPostMode
-{
-    /// <summary>Diagnoses stay on the server.</summary>
-    Off,
-
-    /// <summary>Diagnoses are posted to the issue, labelled "unverified diagnosis".</summary>
-    On,
-}
-
 /// <summary>What the device does next for a crash report (doc 43 section 7.1).</summary>
 public enum ConsentAction
 {

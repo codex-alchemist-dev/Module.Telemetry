@@ -112,10 +112,10 @@ public class ConsentChangeRecordBuilderTests
     }
 
     [Fact]
-    public void Registry_key_list_has_thirteen_unique_entries()
+    public void Registry_key_list_has_nine_unique_entries()
     {
-        Assert.Equal(13, ConsentSettingKeys.All.Count);
-        Assert.Equal(13, ConsentSettingKeys.All.Distinct(StringComparer.Ordinal).Count());
+        Assert.Equal(9, ConsentSettingKeys.All.Count);
+        Assert.Equal(9, ConsentSettingKeys.All.Distinct(StringComparer.Ordinal).Count());
     }
 
     [Fact]
