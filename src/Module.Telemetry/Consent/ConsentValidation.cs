@@ -2,11 +2,6 @@ using System.Text.RegularExpressions;
 
 namespace Cdax.Telemetry.Consent;
 
-/// <summary>Facts about the install that the validator needs but does not own.</summary>
-/// <param name="CoworkerModuleEnabled">Whether the local coworker module (doc 31) is enabled on this head.</param>
-/// <param name="WhitelistedDiagnosisModels">Model ids whitelisted for the diagnosis role (doc 05). Compared ordinally.</param>
-public sealed record ConsentValidationContext(bool CoworkerModuleEnabled, IReadOnlyCollection<string> WhitelistedDiagnosisModels);
-
 /// <summary>
 /// The outcome of validating a proposed <see cref="ConsentSettings"/>. Problems refuse the save and are written for
 /// the person who made the change. Keys in <see cref="RequiresOwnerApproval"/> are accepted but held until the owner
@@ -43,18 +38,15 @@ public static class ConsentSettingsValidator
     /// Validates <paramref name="proposed"/>. <paramref name="current"/> is the value being replaced; null means the
     /// shipped defaults (first setup). Approval is judged against <paramref name="current"/>, not against the defaults.
     /// </summary>
-    public static ConsentValidationResult Validate(ConsentSettings proposed, ConsentSettings? current, ConsentValidationContext context)
+    public static ConsentValidationResult Validate(ConsentSettings proposed, ConsentSettings? current)
     {
         ArgumentNullException.ThrowIfNull(proposed);
-        ArgumentNullException.ThrowIfNull(context);
 
         var baseline = current ?? ConsentSettings.Default;
         var problems = new List<string>();
 
         CheckEnum(problems, ConsentSettingKeys.Mode, proposed.Mode);
         CheckEnum(problems, ConsentSettingKeys.Screenshot, proposed.Screenshot);
-        CheckEnum(problems, ConsentSettingKeys.Diagnosis, proposed.Diagnosis);
-        CheckEnum(problems, ConsentSettingKeys.IssueDiagnosisPost, proposed.IssueDiagnosisPost);
 
         CheckRange(problems, ConsentSettingKeys.LogLines, proposed.LogLines, 0, _maxLogLines);
         CheckRange(problems, ConsentSettingKeys.RetentionDays, proposed.RetentionDays, 1, _maxRetentionDays);
@@ -64,7 +56,6 @@ public static class ConsentSettingsValidator
 
         CheckPatterns(problems, proposed.RedactionExtraPatterns);
         CheckIssueRepo(problems, proposed.IssueRepo);
-        CheckDiagnosisModel(problems, proposed.Diagnosis, proposed.DiagnosisModel, context.WhitelistedDiagnosisModels);
 
         if (proposed.Mode == ConsentMode.Auto && proposed.Screenshot == ScreenshotMode.Ask)
         {
@@ -79,11 +70,6 @@ public static class ConsentSettingsValidator
         if (proposed.ScreenshotRetentionDays > proposed.RetentionDays)
         {
             problems.Add($"{ConsentSettingKeys.ScreenshotRetentionDays} ({proposed.ScreenshotRetentionDays}) cannot exceed {ConsentSettingKeys.RetentionDays} ({proposed.RetentionDays}).");
-        }
-
-        if (proposed.NpuDiagnosis && !context.CoworkerModuleEnabled)
-        {
-            problems.Add($"{ConsentSettingKeys.NpuDiagnosis} needs the local coworker module, which is disabled on this head.");
         }
 
         var approvals = new List<string>();
@@ -143,24 +129,6 @@ public static class ConsentSettingsValidator
         }
     }
 
-    private static void CheckDiagnosisModel(List<string> problems, ConsentMode diagnosis, string? model, IReadOnlyCollection<string> whitelist)
-    {
-        if (model is null)
-        {
-            if (diagnosis != ConsentMode.Off)
-            {
-                problems.Add($"{ConsentSettingKeys.DiagnosisModel} must be resolved at setup while {ConsentSettingKeys.Diagnosis} is {diagnosis.ToString().ToLowerInvariant()}.");
-            }
-
-            return;
-        }
-
-        if (!whitelist.Contains(model, StringComparer.Ordinal))
-        {
-            problems.Add($"{ConsentSettingKeys.DiagnosisModel} '{model}' is not on the diagnosis-role whitelist.");
-        }
-    }
-
     private static void AddApprovals(List<string> approvals, ConsentSettings proposed, ConsentSettings baseline)
     {
         if (proposed.Mode == ConsentMode.Auto && baseline.Mode != ConsentMode.Auto)
@@ -188,19 +156,5 @@ public static class ConsentSettingsValidator
             approvals.Add(ConsentSettingKeys.IssueRepo);
         }
 
-        if (proposed.Diagnosis == ConsentMode.Auto && baseline.Diagnosis != ConsentMode.Auto)
-        {
-            approvals.Add(ConsentSettingKeys.Diagnosis);
-        }
-
-        if (proposed.IssueDiagnosisPost == DiagnosisPostMode.On && baseline.IssueDiagnosisPost != DiagnosisPostMode.On)
-        {
-            approvals.Add(ConsentSettingKeys.IssueDiagnosisPost);
-        }
-
-        if (proposed.NpuDiagnosis && !baseline.NpuDiagnosis)
-        {
-            approvals.Add(ConsentSettingKeys.NpuDiagnosis);
-        }
     }
 }
