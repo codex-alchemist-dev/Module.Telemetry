@@ -20,11 +20,6 @@ public sealed record IssueContent(
     string? RedactedMessage,
     string FiledBy);
 
-/// <summary>The title and body of a crash issue.</summary>
-/// <param name="Title">The issue title.</param>
-/// <param name="Body">The issue body in Markdown.</param>
-public sealed record IssueText(string Title, string Body);
-
 /// <summary>Renders the issue a crash group files (doc 43 section 8.5). No logs, screenshots or identifiers are ever printed.</summary>
 public static class IssueBody
 {
