@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(IncludeNet12)' == 'true'">net10.0;net11.0;net12.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <IsAotCompatible>true</IsAotCompatible>
+    <RootNamespace>Cdax.Telemetry</RootNamespace>
+    <PackageId>Cdax.Telemetry.Abstractions</PackageId>
+    <Description>Telemetry contracts: consent modes, fingerprint input frames, group state and actions. Types only, no logic.</Description>
+  </PropertyGroup>
+</Project>

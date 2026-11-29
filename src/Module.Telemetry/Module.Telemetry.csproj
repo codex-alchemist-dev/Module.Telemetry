@@ -10,6 +10,9 @@
     <Description>Crash and telemetry capture, consent, fingerprinting, grouping and redaction. Pure logic with no third-party dependencies.</Description>
   </PropertyGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Cdax.Telemetry.Abstractions\Cdax.Telemetry.Abstractions.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="Cdax.Telemetry.Tests" />
   </ItemGroup>
 </Project>
