@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="src/Cdax.Telemetry.Abstractions/Cdax.Telemetry.Abstractions.csproj" />
   <Project Path="src/Module.Telemetry/Module.Telemetry.csproj" />
   <Project Path="tests/Module.Telemetry.Tests/Module.Telemetry.Tests.csproj" />
 </Solution>
