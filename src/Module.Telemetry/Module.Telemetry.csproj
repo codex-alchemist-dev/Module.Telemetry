@@ -6,7 +6,7 @@
     <IsAotCompatible>true</IsAotCompatible>
     <RootNamespace>Cdax.Telemetry</RootNamespace>
     <AssemblyName>Cdax.Telemetry</AssemblyName>
-    <PackageId>Module.Telemetry</PackageId>
+    <PackageId>Cdax.Telemetry</PackageId>
     <Description>Crash and telemetry capture, consent, fingerprinting, grouping and redaction. Pure logic with no third-party dependencies.</Description>
   </PropertyGroup>
   <ItemGroup>
