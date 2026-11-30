@@ -3,8 +3,8 @@
     <OutputType>Exe</OutputType>
     <AssemblyName>Cdax.Telemetry.Tests</AssemblyName>
     <RootNamespace>Cdax.Telemetry.Tests</RootNamespace>
-    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
-    <TargetFrameworks Condition="'$(IncludeNet12)' == 'true'">net10.0;net11.0;net12.0</TargetFrameworks>
+    <TargetFrameworks>net11.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(IncludeNet12)' == 'true'">net11.0;net12.0</TargetFrameworks>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <NoWarn>$(NoWarn);CA1707</NoWarn>

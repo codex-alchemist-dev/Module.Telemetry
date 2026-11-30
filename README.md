@@ -6,7 +6,7 @@ dependencies. Providers (transport, GitHub issue filing, storage) are not in thi
 consumer supplies them through its own modules.
 
 Namespace `Cdax.Telemetry`, assembly `Cdax.Telemetry`, package `Cdax.Telemetry`.
-Targets net10.0 (LTS) and net11.0 (stable); net12.0 is an advisory preview build behind `IncludeNet12`.
+Targets .NET 11 (current stable, `net11.0`); the .NET 12 preview (`net12.0`) is an advisory build behind `IncludeNet12`.
 
 ## Contents
 
@@ -114,7 +114,7 @@ ConsentAction action = ConsentDecision.Decide(ConsentSettings.Default, crashRepo
     dotnet test tests/Module.Telemetry.Tests/Module.Telemetry.Tests.csproj -c Release
     dotnet format Module.Telemetry.slnx --verify-no-changes
 
-Requires the .NET 11 SDK (pinned in `global.json`) and the .NET 10 runtime to run the net10.0 tests.
+Requires the .NET 11 SDK (pinned in `global.json`).
 Tests use in-memory fakes only; no database, network or clock beyond the injected fakes.
 
 ## Consumer notes
