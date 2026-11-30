@@ -5,7 +5,7 @@ issue grouping, and field redaction. Pure logic and contracts only, with no thir
 dependencies. Providers (transport, GitHub issue filing, storage) are not in this repository; a
 consumer supplies them through its own modules.
 
-Namespace `Cdax.Telemetry`, assembly `Cdax.Telemetry`, package `Module.Telemetry`.
+Namespace `Cdax.Telemetry`, assembly `Cdax.Telemetry`, package `Cdax.Telemetry`.
 Targets net10.0 (LTS) and net11.0 (stable); net12.0 is an advisory preview build behind `IncludeNet12`.
 
 ## Contents
